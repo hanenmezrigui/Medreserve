@@ -1,0 +1,168 @@
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+/* BODY */
+
+body{
+height:100vh;
+background:#f4f6f9;
+}
+
+
+/* CONTAINER */
+
+.container{
+display:flex;
+height:100vh;
+}
+
+
+/* LEFT SIDE */
+
+.left{
+flex:1;
+
+background:
+linear-gradient(rgba(30,99,182,0.85),rgba(30,99,182,0.85)),
+url("doctor1.jpg");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.left h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:20px;
+line-height:1.5;
+max-width:400px;
+}
+
+
+/* RIGHT SIDE */
+
+.right{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f6fa;
+}
+
+
+/* FORM CARD */
+
+form{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+width:320px;
+}
+
+
+/* TITLE */
+
+form h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+
+/* INPUT */
+
+input[type="email"],
+input[type="password"]{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+
+border:1px solid #ddd;
+border-radius:6px;
+font-size:14px;
+
+}
+
+
+/* RADIO ROLE */
+
+.role{
+display:flex;
+justify-content:space-between;
+margin:10px 0 20px 0;
+}
+
+.role label{
+font-size:14px;
+}
+
+
+/* BUTTON */
+
+.login{
+width:100%;
+padding:12px;
+
+background:#1e63b6;
+color:white;
+
+border:none;
+border-radius:6px;
+
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login:hover{
+background:#154c91;
+}
+
+
+/* LINK */
+
+form p{
+margin-top:15px;
+font-size:14px;
+text-align:center;
+}
+
+form a{
+color:#1e63b6;
+text-decoration:none;
+font-weight:bold;
+}
+
+form a:hover{
+text-decoration:underline;
+}
+
+
+/* ERROR */
+
+.error{
+color:red;
+font-size:13px;
+margin-bottom:10px;
+text-align:center;
+}

@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>MedReserve</title>
+<link rel="stylesheet" href="rechercher.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h2>MedReserve</h2>
+
+<a href="login.html">Déconnexion</a>
+
+</header>
+
+
+<div class="container">
+
+<h1>Rechercher un médecin</h1>
+
+<form class="search" method="GET">
+
+<select class="search-input" name="specialite">
+<option value="">Spécialité</option>
+<option>Cardiologue</option>
+<option>Pédiatre</option>
+<option>Dermatologue</option>
+<option>Orthopédiste</option>
+<option>Gynécologue</option>
+</select>
+
+<select class="search-input" name="ville">
+<option value="">Ville</option>
+<option>Tunis</option>
+<option>Sfax</option>
+<option>Sousse</option>
+<option>Ariana</option>
+<option>Nabeul</option>
+</select>
+
+<input class="search-input" type="text" name="nom" placeholder="Nom du médecin">
+
+<button class="search-btn" type="submit">
+Rechercher
+</button>
+
+</form>
+
+
+<section class="doctors">
+
+
+<div class="card">
+
+<img src="doctor1.jpg">
+
+
+
+<button onclick="openCalendar()">
+Voir disponibilité
+</button>
+
+</div>
+
+<?php } ?>
+
+</section>
+
+
+
+</div>
+
+
+
+<!-- POPUP RDV -->
+
+<div id="calendarBox" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closeCalendar()">X</span>
+
+<h2>Prendre rendez-vous</h2>
+
+
+<div class="steps">
+
+<div id="s1" class="step active">Créneau</div>
+
+<div id="s2" class="step">Motif</div>
+
+<div id="s3" class="step">Information</div>
+
+<div id="s4" class="step">Récapitulatif</div>
+
+</div>
+
+
+
+<!-- STEP 1 -->
+
+<div id="step1">
+
+<h3>Choisir une date</h3>
+
+<div id="calendar" class="calendar"></div>
+
+<div id="times" class="times"></div>
+
+<p id="error" class="error"></p>
+
+<button onclick="nextStep()">
+Suivant
+</button>
+
+</div>
+
+
+
+<!-- STEP 2 -->
+
+<div id="step2" style="display:none">
+
+<h3>Motif de la consultation</h3>
+
+<textarea id="motif" placeholder="Décrivez votre problème"></textarea>
+
+<p id="motifError" class="error"></p>
+
+<div class="btns">
+
+<button onclick="backStep()">
+Retour
+</button>
+
+<button onclick="nextStep2()">
+Suivant
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- STEP 3 -->
+
+<div id="step3" style="display:none">
+
+<h3>Informations patient</h3>
+
+<p>
+Ces informations seront confirmées lors de votre visite
+</p>
+
+<div class="btns">
+
+<button onclick="backStep2()">
+Retour
+</button>
+
+<button onclick="nextStep3()">
+Suivant
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- STEP 4 -->
+
+<div id="step4" style="display:none">
+
+<h3>Récapitulatif</h3>
+
+<p id="recap"></p>
+
+<div class="btns">
+
+<button onclick="backStep3()">
+Retour
+</button>
+
+<button onclick="confirmRDV()">
+Confirmer
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script src="rechercher.js"></script>
+
+</body>
+
+</html>
