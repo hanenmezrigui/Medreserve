@@ -2,7 +2,7 @@
 <html>
 <head>
 <title>Rendez-vous</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>

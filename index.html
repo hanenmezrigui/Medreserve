@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedReserve - Médecin</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">MedReserve</div>
+        <nav>
+            <a href="login.html" class="deconnexion"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+        </nav>
+    </header>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="section-title">Vue</div>
+            <div class="vue-buttons">
+                <button class="view-btn active" data-view="day"><i class="fas fa-calendar-day"></i> Jour</button>
+                <button class="view-btn" data-view="week"><i class="fas fa-calendar-week"></i> Semaine</button>
+                <button class="view-btn" data-view="month"><i class="fas fa-calendar-alt"></i> Mois</button>
+            </div>
+            <div class="section-title">Gestion</div>
+            <div class="gestion-buttons">
+                <button class="manage-btn" data-manage="working-hours"><i class="fas fa-clock"></i> Horaires de travail</button>
+                <button class="manage-btn" data-manage="block-dates"><i class="fas fa-ban"></i> Bloquer des dates</button>
+                <button class="manage-btn" data-manage="settings"><i class="fas fa-sliders-h"></i> Paramètres</button>
+            </div>
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-label">Aujourd'hui</div>
+                    <div class="stat-number" id="todayCount">0</div>
+                    <div style="font-size:13px">RDV</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Cette semaine</div>
+                    <div class="stat-number" id="weekCount">0</div>
+                    <div style="font-size:13px">RDV</div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div id="agendaContainer"></div>
+            <div id="managementContainer" style="display:none;"></div>
+        </main>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

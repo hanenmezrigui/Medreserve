@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prendre rendez-vous - MedReserve</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: #1e63b6; color: white; padding: 20px; text-align: center; }
+        .content { padding: 30px; }
+        .doctor-info { background: #eef2fa; padding: 15px; border-radius: 12px; margin-bottom: 25px; text-align: center; font-weight: bold; }
+        .step { display: flex; justify-content: space-between; margin-bottom: 25px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .step span { background: #e0e0e0; padding: 8px 15px; border-radius: 30px; font-size: 14px; }
+        .step span.active { background: #1e63b6; color: white; }
+        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+        button { width: 100%; background: #1e63b6; color: white; padding: 14px; border: none; border-radius: 40px; font-size: 16px; font-weight: bold; margin-top: 25px; cursor: pointer; }
+        button:hover { background: #154c91; }
+        .message { margin-top: 15px; text-align: center; padding: 10px; border-radius: 8px; }
+        .error { background: #ffe6e5; color: #c00; }
+        .success { background: #e0f2e9; color: #2c6e49; }
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: #1e63b6; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Prendre rendez-vous</h2>
+    </div>
+    <div class="content">
+        <div class="doctor-info" id="doctorInfo">Chargement...</div>
+
+        <div class="step">
+            <span class="active">Créneau</span>
+            <span>Motif</span>
+            <span>Infos patient</span>
+            <span>Récapitulatif</span>
+        </div>
+
+        <form id="rdvForm">
+            <input type="hidden" name="medecin_id" id="medecin_id" value="">
+
+            <label>📅 Date et heure *</label>
+            <input type="datetime-local" id="rdvDateTime" required>
+
+            <label>👤 Nom complet *</label>
+            <input type="text" name="patient_name" id="patient_name" required>
+
+            <label>📧 Email *</label>
+            <input type="email" name="patient_email" id="patient_email" required>
+
+            <label>📞 Téléphone</label>
+            <input type="tel" name="patient_telephone" id="patient_telephone">
+
+            <label>📝 Motif</label>
+            <textarea name="reason" id="reason" rows="3"></textarea>
+
+            <button type="submit">Confirmer le rendez-vous</button>
+            <div id="message" class="message"></div>
+        </form>
+
+        <div class="back-link">
+            <a href="rechercher.html">← Retour à la recherche</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Récupérer l'id du médecin depuis l'URL (ex: ?medecin_id=10)
+    const urlParams = new URLSearchParams(window.location.search);
+    const medecinId = urlParams.get('medecin_id');
+
+    if (medecinId) {
+        document.getElementById('medecin_id').value = medecinId;
+        // Optionnel : récupérer le nom du médecin pour l'afficher
+        fetch('get_medecin.php?id=' + medecinId)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('doctorInfo').innerHTML = `${data.nom} - ${data.specialite}`;
+                } else {
+                    document.getElementById('doctorInfo').innerHTML = `Médecin id ${medecinId}`;
+                }
+            })
+            .catch(() => {
+                document.getElementById('doctorInfo').innerHTML = `Médecin id ${medecinId}`;
+            });
+    } else {
+        document.getElementById('doctorInfo').innerHTML = "Médecin non spécifié";
+        document.getElementById('rdvForm').style.display = 'none';
+    }
+
+    document.getElementById('rdvForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let medecin_id = document.getElementById('medecin_id').value;
+        let datetimeLocal = document.getElementById('rdvDateTime').value;
+        let patient_name = document.getElementById('patient_name').value;
+        let patient_email = document.getElementById('patient_email').value;
+        let patient_telephone = document.getElementById('patient_telephone').value;
+        let reason = document.getElementById('reason').value;
+
+        if (!datetimeLocal) {
+            showMessage("Veuillez choisir une date et heure", "error");
+            return;
+        }
+        if (!patient_name || !patient_email) {
+            showMessage("Veuillez remplir votre nom et email", "error");
+            return;
+        }
+
+        // Convertir datetime-local (YYYY-MM-DDThh:mm) en format MySQL (YYYY-MM-DD hh:mm:ss)
+        let start_datetime = datetimeLocal.replace('T', ' ') + ':00';
+
+        let formData = new FormData();
+        formData.append('medecin_id', medecin_id);
+        formData.append('start_datetime', start_datetime);
+        formData.append('patient_name', patient_name);
+        formData.append('patient_email', patient_email);
+        formData.append('patient_telephone', patient_telephone);
+        formData.append('reason', reason);
+
+        fetch('save_rdv.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showMessage(`✅ Rendez-vous confirmé ! Numéro : ${data.reservation_num}`, "success");
+                document.getElementById('rdvForm').reset();
+                setTimeout(() => {
+                    window.location.href = 'rechercher.html';
+                }, 3000);
+            } else {
+                showMessage(`❌ Erreur : ${data.message}`, "error");
+            }
+        })
+        .catch(err => {
+            showMessage("Erreur réseau : " + err, "error");
+        });
+    });
+
+    function showMessage(msg, type) {
+        let msgDiv = document.getElementById('message');
+        msgDiv.textContent = msg;
+        msgDiv.className = "message " + type;
+        setTimeout(() => {
+            msgDiv.textContent = '';
+            msgDiv.className = 'message';
+        }, 5000);
+    }
+</script>
+</body>
+</html>

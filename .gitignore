@@ -1,0 +1,5 @@
+"# Fichiers temporaires" 
+"*.tmp" 
+"*.log" 
+".DS_Store" 
+"Thumbs.db" 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription Administrateur - MedReserve</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e63b6, #0f4c8a);
+      padding: 2rem;
+    }
+    .register-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 400px;
+      max-width: 100%;
+      text-align: center;
+    }
+    .register-card input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 40px;
+    }
+    .register-card button {
+      background: #1e63b6;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 40px;
+      width: 100%;
+      cursor: pointer;
+    }
+    .back-link {
+      margin-top: 1rem;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="register-container">
+  <div class="register-card">
+    <h2>📝 Créer un compte administrateur</h2>
+    <form id="adminRegisterForm">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Mot de passe" required>
+      <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe" required>
+      <button type="submit">Créer mon compte</button>
+      <div id="registerMessage" class="error"></div>
+    </form>
+    <div class="back-link">
+      <a href="admin_login.html">← Retour à la connexion</a>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('adminRegisterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    fetch('admin_register.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById('registerMessage').className = 'success';
+        document.getElementById('registerMessage').innerText = data.message;
+        setTimeout(() => {
+          window.location.href = 'admin_login.html';
+        }, 2000);
+      } else {
+        document.getElementById('registerMessage').className = 'error';
+        document.getElementById('registerMessage').innerText = data.message;
+      }
+    })
+    .catch(err => {
+      document.getElementById('registerMessage').innerText = 'Erreur réseau';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,37 +1,33 @@
 <?php
-
-$conn = new mysqli("localhost","root","","medreserve");
-
-if($conn->connect_error){
-die("connection error");
+session_start();
+$conn = new mysqli("localhost", "root", "", "medreserve");
+if ($conn->connect_error) {
+    die("error");
 }
 
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
 $type = $_POST['type'] ?? '';
 
-$sql="SELECT * FROM patients WHERE email='$email' AND type='$type'";
-
-$result=$conn->query($sql);
-
-if($result && $result->num_rows>0){
-
-$user=$result->fetch_assoc();
-
-if(password_verify($password,$user['password'])){
-
-echo $type;
-
-}else{
-
-echo "error";
-
+if (empty($email) || empty($password) || empty($type)) {
+    echo "error";
+    exit;
 }
 
-}else{
+$table = ($type === 'medecin') ? 'medecins' : 'patients';
+$stmt = $conn->prepare("SELECT password FROM $table WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
 
-echo "error";
-
+if ($result->num_rows === 1) {
+    $user = $result->fetch_assoc();
+    if (password_verify($password, $user['password'])) {
+        $_SESSION['user_email'] = $email;
+        $_SESSION['user_type'] = $type;
+        echo $type;
+        exit;
+    }
 }
-
+echo "error";
 ?>

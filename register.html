@@ -1,138 +1,85 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-<meta charset="UTF-8">
-<title>MedReserve - Inscription</title>
-<link rel="stylesheet" href="register.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedReserve - Créer un compte patient</title>
+  <link rel="stylesheet" href="register.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
+<div class="container">
+  <h2>Créer un compte patient</h2>
+  <p class="subtitle">Remplissez le formulaire pour créer votre compte</p>
 
-<header class="topbar">
-<div class="logo">
-<span class="logo-icon">🩺</span>
-<h1>MedReserve</h1>
-</div>
-</header>
+  <form id="registerForm">
+    <div class="row">
+      <div class="input-box">
+        <label>Prénom *</label>
+        <div class="input-icon"><i class="fa fa-user"></i><input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required></div>
+        <div class="error" id="prenomError"></div>
+      </div>
+      <div class="input-box">
+        <label>Nom *</label>
+        <div class="input-icon"><i class="fa fa-user"></i><input type="text" id="nom" name="nom" placeholder="Votre nom" required></div>
+        <div class="error" id="nomError"></div>
+      </div>
+    </div>
 
-<div class="register-container">
+    <div class="input-box">
+      <label>Adresse e-mail *</label>
+      <div class="input-icon"><i class="fa fa-envelope"></i><input type="email" id="email" name="email" placeholder="votre@email.com" required></div>
+      <div class="error" id="emailError"></div>
+    </div>
 
-<h2>Créer un compte patient</h2>
-<p class="subtitle">Remplissez le formulaire pour créer votre compte</p>
+    <div class="row">
+      <div class="input-box">
+        <label>Mot de passe *</label>
+        <div class="input-icon"><i class="fa fa-lock"></i><input type="password" id="password" name="password" required></div>
+        <div class="error" id="passwordError"></div>
+      </div>
+      <div class="input-box">
+        <label>Confirmer le mot de passe *</label>
+        <div class="input-icon"><i class="fa fa-lock"></i><input type="password" id="confirmPassword" required></div>
+        <div class="error" id="confirmError"></div>
+      </div>
+    </div>
 
-<form>
+    <div class="input-box">
+      <label>Téléphone *</label>
+      <div class="input-icon"><i class="fa fa-phone"></i><input type="tel" id="telephone" name="telephone" maxlength="8" placeholder="+216 XX XXX XXX" required></div>
+      <div class="error" id="phoneError"></div>
+      <small style="color:#666;">8 chiffres (ex: 12345678)</small>
+    </div>
 
-<div class="form-row">
+    <div class="input-box">
+      <label>Adresse complète *</label>
+      <div class="input-icon"><i class="fa fa-location-dot"></i><textarea id="adresse" name="adresse" rows="2" placeholder="Rue, numéro, appartement..." required></textarea></div>
+      <div class="error" id="adresseError"></div>
+    </div>
 
-<div class="input-group">
-<label>Prénom *</label>
-<div class="input-icon">
-<span class="icon">👤</span>
-<input type="text" placeholder="Votre prénom">
-</div>
-</div>
+    <div class="row">
+      <div class="input-box">
+        <label>Ville *</label>
+        <div class="input-icon"><i class="fa fa-city"></i><input type="text" id="ville" name="ville" placeholder="Tunis, Sfax, ..." required></div>
+        <div class="error" id="villeError"></div>
+      </div>
+      <div class="input-box">
+        <label>Code postal *</label>
+        <div class="input-icon"><i class="fa fa-mail-bulk"></i><input type="text" id="code_postal" name="code_postal" maxlength="10" placeholder="1000" required></div>
+        <div class="error" id="cpError"></div>
+      </div>
+    </div>
 
-<div class="input-group">
-<label>Nom *</label>
-<div class="input-icon">
-<span class="icon">👤</span>
-<input type="text" placeholder="Votre nom">
-</div>
-</div>
+    <button type="submit" class="btn">Créer mon compte</button>
 
-</div>
+    <!-- Lien vers la page de connexion (login.html) -->
+    <p class="login-link">Déjà un compte ? <a href="login.html">Connectez-vous</a></p>
 
-<div class="input-group">
-<label>Adresse e-mail *</label>
-<div class="input-icon">
-<span class="icon">✉️</span>
-<input type="email" placeholder="votre@email.com">
-</div>
-</div>
-
-<div class="form-row">
-
-<div class="input-group">
-<label>Mot de passe *</label>
-<div class="input-icon">
-<span class="icon">🔒</span>
-<input type="password">
-</div>
-</div>
-
-<div class="input-group">
-<label>Confirmer le mot de passe *</label>
-<div class="input-icon">
-<span class="icon">🔒</span>
-<input type="password">
-</div>
-</div>
-
-</div>
-
-<div class="input-group">
-<label>Téléphone *</label>
-<div class="input-icon">
-<span class="icon">📞</span>
-<input type="text" placeholder="+216 XX XXX XXX">
-</div>
-</div>
-
-<div class="input-group">
-<label>Adresse complète *</label>
-<div class="input-icon">
-<span class="icon">🏠</span>
-<input type="text" placeholder="Rue, numéro, appartement...">
-</div>
+    <div id="successMessage" class="success"></div>
+  </form>
 </div>
 
-<div class="form-row">
-
-<div class="input-group">
-<label>Ville</label>
-<div class="input-icon">
-<span class="icon">📍</span>
-<input type="text">
-</div>
-</div>
-
-<div class="input-group">
-<label>Code postal</label>
-<div class="input-icon">
-<span class="icon">📮</span>
-<input type="text">
-</div>
-</div>
-
-</div>
-
-<div class="typeCompte">
-
-<label>
-<input type="radio" name="type" checked>
-Patient
-</label>
-
-<label>
-<input type="radio" name="type">
-Médecin
-</label>
-
-</div>
-
-<button class="create-btn">
-Créer un compte
-</button>
-
-<p class="login-link">
-Vous avez déjà un compte ?
-<a href="login.html">Se connecter</a>
-</p>
-
-</form>
-
-</div>
-
+<script src="register.js"></script>
 </body>
 </html>

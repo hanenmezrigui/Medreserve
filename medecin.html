@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedReserve - Inscription Médecin</title>
+    <link rel="stylesheet" href="medecin.css">
+</head>
+<body>
+<div class="register-card">
+    <div class="header">
+        <h1>MedReserve</h1>
+        <p>Créez votre compte professionnel et gérez vos rendez-vous facilement.</p>
+    </div>
+    <div class="form-container">
+        <h2>Créer un compte médecin</h2>
+        <div class="sub">Remplissez le formulaire pour créer votre compte professionnel</div>
+
+        <form id="doctorRegisterForm" enctype="multipart/form-data">
+            <!-- Photo professionnelle -->
+            <div class="photo-area">
+                <div class="photo-label">
+                    <span>📷</span> Photo professionnelle
+                </div>
+                <input type="file" name="photo" accept="image/jpeg,image/png">
+                <div class="small-note">Optionnelle – JPG ou PNG max 2 Mo</div>
+            </div>
+
+            <!-- Prénom / Nom -->
+            <div class="row">
+                <div class="col">
+                    <label>Prénom *</label>
+                    <input type="text" name="prenom" required placeholder="Votre prénom">
+                </div>
+                <div class="col">
+                    <label>Nom *</label>
+                    <input type="text" name="nom" required placeholder="Votre nom">
+                </div>
+            </div>
+
+            <!-- Email / Mot de passe -->
+            <div class="row">
+                <div class="col">
+                    <label>Adresse e-mail *</label>
+                    <input type="email" name="email" required placeholder="ex: docteur@exemple.com">
+                </div>
+                <div class="col">
+                    <label>Mot de passe *</label>
+                    <input type="password" name="password" required placeholder="Minimum 6 caractères">
+                </div>
+            </div>
+
+            <!-- Confirmation mot de passe -->
+            <div class="full-width">
+                <label>Confirmer le mot de passe *</label>
+                <input type="password" name="confirm_password" required placeholder="Retapez votre mot de passe">
+            </div>
+
+            <!-- Téléphone -->
+            <div class="full-width">
+                <label>Téléphone *</label>
+                <input type="tel" name="telephone" required placeholder="+216 XX XXX XXX">
+            </div>
+
+            <!-- Spécialité / N° enregistrement -->
+            <div class="row">
+                <div class="col">
+                    <label>Spécialité médicale *</label>
+                    <select name="specialite" required>
+                        <option value="">Sélectionnez une spécialité</option>
+                        <option>Médecine générale</option>
+                        <option>Cardiologie</option>
+                        <option>Dermatologie</option>
+                        <option>Pédiatrie</option>
+                        <option>Gynécologie</option>
+                        <option>Ophtalmologie</option>
+                        <option>Orthopédie</option>
+                        <option>Psychiatrie</option>
+                        <option>Radiologie</option>
+                        <option>Neurologie</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>N° d'enregistrement professionnel *</label>
+                    <input type="text" name="num_enregistrement" required placeholder="ex: TN-12345">
+                </div>
+            </div>
+
+            <!-- Adresse cabinet -->
+            <div class="full-width">
+                <label>Adresse du cabinet *</label>
+                <input type="text" name="adresse_cabinet" required placeholder="Adresse complète du cabinet médical">
+            </div>
+
+            <!-- Ville -->
+            <div class="full-width">
+                <label>Ville *</label>
+                <input type="text" name="ville" required placeholder="Votre ville">
+            </div>
+
+            <button type="submit" class="btn-submit">Créer mon compte professionnel</button>
+            <div id="formError" class="error-message"></div>
+            <div class="login-link">
+                Déjà inscrit ? <a href="login.html">Se connecter</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById("doctorRegisterForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        fetch("medecin.php", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            if (data.trim() === "success") {
+                alert("✅ Compte médecin créé avec succès ! Redirection vers la connexion.");
+                window.location.href = "login.html";
+            } else {
+                document.getElementById("formError").innerText = data;
+            }
+        })
+        .catch(err => {
+            document.getElementById("formError").innerText = "Erreur réseau : " + err.message;
+        });
+    });
+</script>
+</body>
+</html>

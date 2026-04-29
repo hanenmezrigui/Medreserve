@@ -1,211 +1,136 @@
-
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
-
-<meta charset="UTF-8">
-<title>MedReserve</title>
-<link rel="stylesheet" href="rechercher.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedReserve - Rechercher un médecin</title>
+  <link rel="stylesheet" href="rechercher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-
-<header>
-
-<h2>MedReserve</h2>
-
-<a href="login.html">Déconnexion</a>
-
-</header>
-
-
-<div class="container">
-
-<h1>Rechercher un médecin</h1>
-
-<form class="search" method="GET">
-
-<select class="search-input" name="specialite">
-<option value="">Spécialité</option>
-<option>Cardiologue</option>
-<option>Pédiatre</option>
-<option>Dermatologue</option>
-<option>Orthopédiste</option>
-<option>Gynécologue</option>
-</select>
-
-<select class="search-input" name="ville">
-<option value="">Ville</option>
-<option>Tunis</option>
-<option>Sfax</option>
-<option>Sousse</option>
-<option>Ariana</option>
-<option>Nabeul</option>
-</select>
-
-<input class="search-input" type="text" name="nom" placeholder="Nom du médecin">
-
-<button class="search-btn" type="submit">
-Rechercher
-</button>
-
-</form>
-
-
-<section class="doctors">
-
-
-<div class="card">
-
-<img src="doctor1.jpg">
-
-
-
-<button onclick="openCalendar()">
-Voir disponibilité
-</button>
-
-</div>
-
-<?php } ?>
-
-</section>
-
-
-
-</div>
-
-
-
-<!-- POPUP RDV -->
-
-<div id="calendarBox" class="popup">
-
-<div class="popup-content">
-
-<span class="close" onclick="closeCalendar()">X</span>
-
-<h2>Prendre rendez-vous</h2>
-
-
-<div class="steps">
-
-<div id="s1" class="step active">Créneau</div>
-
-<div id="s2" class="step">Motif</div>
-
-<div id="s3" class="step">Information</div>
-
-<div id="s4" class="step">Récapitulatif</div>
-
-</div>
-
-
-
-<!-- STEP 1 -->
-
-<div id="step1">
-
-<h3>Choisir une date</h3>
-
-<div id="calendar" class="calendar"></div>
-
-<div id="times" class="times"></div>
-
-<p id="error" class="error"></p>
-
-<button onclick="nextStep()">
-Suivant
-</button>
-
-</div>
-
-
-
-<!-- STEP 2 -->
-
-<div id="step2" style="display:none">
-
-<h3>Motif de la consultation</h3>
-
-<textarea id="motif" placeholder="Décrivez votre problème"></textarea>
-
-<p id="motifError" class="error"></p>
-
-<div class="btns">
-
-<button onclick="backStep()">
-Retour
-</button>
-
-<button onclick="nextStep2()">
-Suivant
-</button>
-
-</div>
-
-</div>
-
-
-
-<!-- STEP 3 -->
-
-<div id="step3" style="display:none">
-
-<h3>Informations patient</h3>
-
-<p>
-Ces informations seront confirmées lors de votre visite
-</p>
-
-<div class="btns">
-
-<button onclick="backStep2()">
-Retour
-</button>
-
-<button onclick="nextStep3()">
-Suivant
-</button>
-
-</div>
-
-</div>
-
-
-
-<!-- STEP 4 -->
-
-<div id="step4" style="display:none">
-
-<h3>Récapitulatif</h3>
-
-<p id="recap"></p>
-
-<div class="btns">
-
-<button onclick="backStep3()">
-Retour
-</button>
-
-<button onclick="confirmRDV()">
-Confirmer
-</button>
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-
-<script src="rechercher.js"></script>
-
+  <header>
+    <div class="logo">MedReserve</div>
+    <nav>
+      <a href="login.html" class="deconnexion"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Rechercher un médecin</h1>
+    <p class="subtitle">Trouvez un spécialiste près de chez vous</p>
+
+    <form id="searchForm" class="search-form">
+      <div class="search-row">
+        <div class="input-group">
+          <i class="fas fa-stethoscope"></i>
+          <input type="text" id="specialite" placeholder="Spécialité (ex: Cardiologue)">
+        </div>
+        <div class="input-group">
+          <i class="fas fa-city"></i>
+          <input type="text" id="ville" placeholder="Ville (ex: Tunis)">
+        </div>
+        <div class="input-group">
+          <i class="fas fa-user-md"></i>
+          <input type="text" id="nom" placeholder="Nom du médecin">
+        </div>
+        <button type="submit" class="btn-search"><i class="fas fa-search"></i> Rechercher</button>
+      </div>
+    </form>
+
+    <div class="results-header">
+      <span id="resultCount">0</span> médecin(s) trouvé(s)
+    </div>
+    <div id="doctorsList" class="doctors-grid"></div>
+  </main>
+
+  <!-- POPUP RENDEZ-VOUS -->
+  <div id="rdvPopup" class="popup">
+    <div class="popup-content">
+      <span class="close-popup" onclick="closeRdvPopup()">&times;</span>
+      <h2>Prendre rendez-vous</h2>
+      <div id="doctorInfo" class="doctor-info"></div>
+      <div class="steps">
+        <div class="step active" data-step="1">Créneau</div>
+        <div class="step" data-step="2">Motif</div>
+        <div class="step" data-step="3">Infos patient</div>
+        <div class="step" data-step="4">Récapitulatif</div>
+      </div>
+
+      <div id="step1" class="step-content active">
+        <div class="calendar-container">
+          <div class="month-year" id="monthYear"></div>
+          <div class="weekdays"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+          <div id="calendar" class="calendar"></div>
+          <div class="legend">
+            <span><i class="fas fa-circle" style="color:#2ecc71;"></i> Disponible</span>
+            <span><i class="fas fa-circle" style="color:#e74c3c;"></i> Indisponible</span>
+            <span><i class="fas fa-circle" style="color:#34495e;"></i> Bloqué</span>
+          </div>
+        </div>
+        <div class="time-slots">
+          <label>Heure du rendez-vous</label>
+          <div id="times" class="times"></div>
+        </div>
+        <div id="step1Error" class="error"></div>
+        <div class="flex-buttons">
+          <button class="back-btn disabled" disabled>Retour</button>
+          <button class="next-btn" onclick="nextStep()">Suivant</button>
+        </div>
+      </div>
+
+      <div id="step2" class="step-content">
+        <h3>Motif de la consultation *</h3>
+        <textarea id="motif" placeholder="Décrivez brièvement la raison..." rows="5"></textarea>
+        <div id="step2Error" class="error"></div>
+        <div class="flex-buttons">
+          <button class="back-btn" onclick="prevStep()">Retour</button>
+          <button class="next-btn" onclick="validateMotif()">Suivant</button>
+        </div>
+      </div>
+
+      <div id="step3" class="step-content">
+        <h3>Informations patient</h3>
+        <p class="info-note">Ces informations seront confirmées lors de votre visite</p>
+        <input type="text" id="patientNom" placeholder="Nom complet *" required>
+        <input type="email" id="patientEmail" placeholder="Email *" required>
+        <input type="tel" id="patientTel" placeholder="Téléphone *" required>
+        <div id="step3Error" class="error"></div>
+        <div class="flex-buttons">
+          <button class="back-btn" onclick="prevStep()">Retour</button>
+          <button class="next-btn" onclick="validatePatient()">Suivant</button>
+        </div>
+      </div>
+
+      <div id="step4" class="step-content">
+        <h3>Récapitulatif de votre rendez-vous</h3>
+        <div id="recap" class="recap-card"></div>
+        <p class="info-note">Un SMS et un email de confirmation vous seront envoyés.</p>
+        <div id="step4Error" class="error"></div>
+        <div class="flex-buttons">
+          <button class="back-btn" onclick="prevStep()">Retour</button>
+          <button class="confirm-btn" onclick="confirmRdv()">Confirmer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP INFORMATIONS -->
+  <div id="infoPopup" class="popup info-popup">
+    <div class="popup-content">
+      <span class="close-popup" onclick="closeInfoPopup()">&times;</span>
+      <h2>Informations du médecin</h2>
+      <div id="doctorDetails" class="doctor-details"></div>
+    </div>
+  </div>
+
+  <!-- POPUP CONFIRMATION -->
+  <div id="confirmationPopup" class="popup confirmation-popup">
+    <div class="popup-content small">
+      <span class="close-popup" onclick="closeConfirmationPopup()">&times;</span>
+      <div id="confirmationMessage"></div>
+    </div>
+  </div>
+
+  <script src="rechercher.js"></script>
 </body>
-
 </html>

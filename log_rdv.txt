@@ -1,0 +1,9 @@
+=== Début du script ===
+Connexion BDD OK
+Données brutes reçues : {"doctor_id":9,"date":"2026-04-15","time":"14:00","motif":"nnnnnnnnnnnnnnnnnnnnn","patient_nom":"hanen","patient_email":"hanenmezrigui23@gmail.com","patient_tel":"29362579"}
+Données décodées : {"doctor_id":9,"date":"2026-04-15","time":"14:00","motif":"nnnnnnnnnnnnnnnnnnnnn","patient_nom":"hanen","patient_email":"hanenmezrigui23@gmail.com","patient_tel":"29362579"}
+medecin_id = 0
+start_datetime = 
+patient_name = 
+patient_email = hanenmezrigui23@gmail.com
+Erreurs validation : Nom patient manquant, Date/heure manquante, ID médecin invalide

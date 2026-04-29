@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion Médecin - MedReserve</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajustements pour cette page */
+        .right form {
+            width: 350px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="left">
+        <h1>MedReserve</h1>
+        <p>Accès réservé aux médecins.</p>
+    </div>
+    <div class="right">
+        <form id="doctorLoginForm">
+            <h2>Connexion Médecin</h2>
+            <input type="email" name="email" id="email" placeholder="Email professionnel" required>
+            <input type="password" name="password" id="password" placeholder="Mot de passe" required>
+            <button type="submit">Accéder au Dashboard</button>
+            <p id="loginError" class="error"></p>
+            <div class="back-link">
+                <a href="login.html">← Retour à l'accueil</a> <br>
+                <a href="medecin.html">Créer un compte médecin</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="script_doctor.js"></script>
+</body>
+</html>
